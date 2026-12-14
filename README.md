@@ -45,18 +45,6 @@ Using the classic **Red Wine Quality** dataset (1,599 wines, 11 chemical measure
 
 ---
 
-## ✨ Highlights
-
-| | |
-|---|---|
-| 🧪 **11 input features** | Acidity, sugar, chlorides, sulfur dioxide, density, pH, sulphates, alcohol and more |
-| 🍇 **1,599 wines** | No missing values, so the data is clean and ready to model |
-| 🌲 **Random Forest** | An ensemble of decision trees that vote on the final answer |
-| 🎯 **92.8% test accuracy** | On 320 wines the model has never seen |
-| 🔮 **Live prediction** | Feed in 11 numbers and get *Good Quality Wine* or *Bad Quality Wine* |
-
----
-
 ## 📊 Dataset
 
 The notebook uses **`winequality-red.csv`**, the red-wine subset of the well-known *Wine Quality* dataset from the UCI Machine Learning Repository (Cortez et al., 2009), also available on Kaggle.
@@ -197,11 +185,7 @@ A **Random Forest** builds many decision trees on random slices of the data and 
 | 🏋️ Training accuracy | **1.0000** (100%) |
 | 🧪 Test accuracy | **0.9281** (92.8%) |
 
-**How to read this honestly:**
-
-- ✅ **92.8% on unseen data** is a good first result for a quick baseline.
-- ⚠️ The wines are heavily skewed towards "Bad" (roughly 86% of the dataset), so a lazy model that *always* says "Bad" would already score about **86%**. The real improvement is therefore smaller than the headline number suggests. See [Limitations](#%EF%B8%8F-limitations).
-- ⚠️ The gap between **100% train** and **92.8% test** is a classic sign of the forest **memorising** the training data (overfitting).
+> 💡 Only about 14% of the wines are rated "Good", so always guessing "Bad" would already score around 86%. The 92.8% is a solid result, but it should be read with that in mind.
 
 ### 🔮 Predicting a brand-new wine
 
@@ -281,87 +265,19 @@ Or open it directly in Google Colab and upload the CSV.
 
 ## ⚠️ Limitations
 
-Being upfront about what this project **does not** prove is part of doing good data science. These are the main caveats:
-
-### 🎯 Evaluation
-
-| Issue | Why it matters |
-|---|---|
-| **Accuracy alone is misleading** | With about 86% of wines labelled "Bad", a model that never predicts "Good" scores ≈86%. Accuracy hides how well the model finds the rare *good* wines. |
-| **No precision, recall, F1 or confusion matrix** | We can't tell how many good wines are missed or how many bad wines are wrongly praised. |
-| **Single train/test split** | One random split (`random_state=2`) can be lucky or unlucky. No cross-validation was used to confirm the score is stable. |
-| **Small test set** | Only 320 wines are tested, and only a few dozen of them are "Good", so the estimate is noisy. |
-
-### 🤖 Model
-
-| Issue | Why it matters |
-|---|---|
-| **Overfitting** | 100% train vs 92.8% test accuracy shows the model memorises the training set. |
-| **Default hyperparameters** | No tuning of tree depth, number of trees, etc. |
-| **Not fully reproducible** | `RandomForestClassifier()` has no `random_state`, so re-running the notebook gives slightly different accuracy. |
-| **Non-stratified split** | The Good/Bad ratio in train and test may differ slightly from the full dataset. |
-| **Single algorithm** | Random Forest is never compared against other models, so we can't say it is the best choice. |
-
-### 🍇 Data
-
-| Issue | Why it matters |
-|---|---|
-| **Class imbalance** | Very few wines score 7 or 8 (and almost none score 3 or 8), so "Good" is under-represented. |
-| **Binarization loses information** | A wine scoring 6 and one scoring 3 are both "Bad"; a 7 is "Good" but a 6 is not, even though they are nearly identical. The threshold is a judgment call. |
-| **Red wine only** | The model says nothing about white wines or other varieties, regions or vintages. |
-| **Subjective labels** | Quality scores come from human tasters and are inherently noisy. |
-| **Possible duplicate rows** | This dataset is known to contain repeated samples. The notebook doesn't check for them, and duplicates landing in both train and test sets can inflate accuracy. |
-| **Correlated features** | Several features move together (e.g. fixed acidity, pH, density, citric acid), and the notebook does not examine the effect. |
-| **No outlier handling** | Extreme chloride, sulfur dioxide and sulphate values are left as they are. |
-
-### 🛠️ Engineering
-
-- The data path is **hard-coded for Google Colab**, so it breaks on other machines without editing.
-- The model is **not saved**, so it must be retrained each time.
-- There is **no interface or API**; predictions require editing the notebook.
-- The final prediction triggers a harmless scikit-learn warning because the model was trained on a DataFrame but predicts on a NumPy array (no feature names).
+- **Accuracy alone is not the full picture.** Most wines in the data are "Bad", so the model is tested mostly on the common class. Precision, recall and a confusion matrix would show how well it finds the good wines.
+- **The model fits the training data very closely** (100% train vs 92.8% test), and it was tested on a single split without cross-validation or tuning.
+- **Limited data.** It covers red wine only, with about 1,600 samples and few examples of very high or very low scores. Results may not carry over to other wines.
+- **Quality ratings are subjective**, and turning them into Good / Bad (score of 7 or more) is a simplification.
 
 ---
 
 ## 🚀 Future Scope
 
-<div align="center">
-
-| 🌱 Quick wins | 🌿 Model upgrades | 🌳 Deployment & beyond |
-|---|---|---|
-| Add `random_state` to the model for reproducibility | Hyperparameter tuning with `GridSearchCV` / `RandomizedSearchCV` | Save the model with `joblib` |
-| Use `stratify=Y` in `train_test_split` | Compare with Logistic Regression, SVM, Gradient Boosting, **XGBoost**, **LightGBM** | Build a **Streamlit** or **Flask** web app where users slide in values |
-| Report precision, recall, F1, ROC-AUC and a **confusion matrix** | Handle imbalance with `class_weight='balanced'`, **SMOTE** or threshold tuning | Containerize with **Docker** and deploy to the cloud |
-| Add **k-fold cross-validation** | Try **regression** or **multi-class** instead of binary labels | Add experiment tracking with **MLflow** |
-| Check and remove duplicate rows | Reduce overfitting by limiting `max_depth` and increasing `min_samples_leaf` | Add unit tests and a CI pipeline |
-| Plot **feature importance** | Explain predictions with **SHAP** or **LIME** | Extend to **white wine** and combined datasets |
-| Make the data path configurable | Feature engineering (acidity ratios, free/total SO₂ ratio) | Add a model card documenting intended use |
-
-</div>
-
-### 🗺️ Roadmap
-
-- [x] Load and inspect the data
-- [x] Exploratory analysis and visualizations
-- [x] Binary label creation
-- [x] Random Forest baseline (92.8% test accuracy)
-- [x] Single-wine prediction
-- [ ] Richer evaluation metrics and cross-validation
-- [ ] Hyperparameter tuning and model comparison
-- [ ] Feature importance and explainability
-- [ ] Web app for interactive predictions
-
----
-
-## 🤝 Contributing
-
-Contributions, ideas and suggestions are welcome!
-
-1. 🍴 Fork the repository
-2. 🌿 Create a branch: `git checkout -b feature/amazing-idea`
-3. 💾 Commit your changes: `git commit -m "Add amazing idea"`
-4. 📤 Push the branch: `git push origin feature/amazing-idea`
-5. 🔃 Open a Pull Request
+- Add precision, recall, F1 and cross-validation for a fuller evaluation.
+- Tune the model and compare it with other algorithms.
+- Show which features matter most, and extend the project to white wine.
+- Wrap the model in a small web app so anyone can try it.
 
 ---
 
