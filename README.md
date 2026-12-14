@@ -292,6 +292,4 @@ Or open it directly in Google Colab and upload the CSV.
 
 ### 🍷 If you found this project useful, please give it a ⭐
 
-*Made with 🍇 and Python*
-
 </div>
