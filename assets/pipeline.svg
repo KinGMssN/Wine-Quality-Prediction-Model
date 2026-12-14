@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 200" width="100%" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12Z" fill="#6c757d"/></marker>
+  </defs>
+  <rect width="1000" height="200" rx="18" fill="#fff8f0"/>
+  <g stroke="#6c757d" stroke-width="3" marker-end="url(#a)" fill="none">
+    <line x1="148" y1="100" x2="178" y2="100"/><line x1="298" y1="100" x2="328" y2="100"/>
+    <line x1="448" y1="100" x2="478" y2="100"/><line x1="598" y1="100" x2="628" y2="100"/>
+    <line x1="748" y1="100" x2="778" y2="100"/>
+  </g>
+  <g font-size="30" text-anchor="middle">
+    <rect x="30" y="50" width="118" height="100" rx="16" fill="#ef476f"/><circle cx="89" cy="78" r="15" fill="#ffffff" opacity=".9"/><text x="89" y="85" font-size="20" font-weight="800" fill="#3b0a45">1</text>
+    <rect x="180" y="50" width="118" height="100" rx="16" fill="#ff9f1c"/><circle cx="239" cy="78" r="15" fill="#ffffff" opacity=".9"/><text x="239" y="85" font-size="20" font-weight="800" fill="#3b0a45">2</text>
+    <rect x="330" y="50" width="118" height="100" rx="16" fill="#ffd166"/><circle cx="389" cy="78" r="15" fill="#ffffff" opacity=".9"/><text x="389" y="85" font-size="20" font-weight="800" fill="#3b0a45">3</text>
+    <rect x="480" y="50" width="118" height="100" rx="16" fill="#06d6a0"/><circle cx="539" cy="78" r="15" fill="#ffffff" opacity=".9"/><text x="539" y="85" font-size="20" font-weight="800" fill="#3b0a45">4</text>
+    <rect x="630" y="50" width="118" height="100" rx="16" fill="#118ab2"/><circle cx="689" cy="78" r="15" fill="#ffffff" opacity=".9"/><text x="689" y="85" font-size="20" font-weight="800" fill="#3b0a45">5</text>
+    <rect x="780" y="50" width="118" height="100" rx="16" fill="#7b2cbf"/><circle cx="839" cy="78" r="15" fill="#ffffff" opacity=".9"/><text x="839" y="85" font-size="20" font-weight="800" fill="#3b0a45">6</text>
+  </g>
+  <g font-size="15" font-weight="700" text-anchor="middle" fill="#fff">
+    <text x="89" y="122">Load CSV</text><text x="239" y="122" >EDA</text>
+    <text x="389" y="122" fill="#4a3600">Binarize</text><text x="539" y="122">Split 80/20</text>
+    <text x="689" y="122">Train RF</text><text x="839" y="122">Evaluate</text>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#fff" opacity=".92">
+    <text x="89" y="140">1599 × 12</text><text x="239" y="140">plots + corr</text>
+    <text x="389" y="140" fill="#4a3600">quality ≥ 7</text><text x="539" y="140">1279 / 320</text>
+    <text x="689" y="140">default params</text><text x="839" y="140">92.8% acc.</text>
+  </g>
+  <text x="500" y="182" text-anchor="middle" font-size="13" fill="#8e1b4f" font-weight="600">END-TO-END WORKFLOW</text>
+</svg>
